@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOVIE WALLAH | The Ultimate Cinema Experience</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090510;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: linear-gradient(120deg,#100719,#391054,#160923);
+  padding: 38px 15px;
+  text-align: center;
+  border-bottom: 2px solid #a855f7;
+}
+
+.logo {
+  font-size: clamp(35px,7vw,65px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  background: linear-gradient(90deg,#fff,#d8b4fe,#fff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 25px #9333ea66;
+}
+
+.tagline {
+  color: #d8b4fe;
+  margin-top: 12px;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.subline {
+  color: #a78bbd;
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+nav {
+  background: #160d20;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 17px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #c084fc;
+}
+
+.search {
+  display: block;
+  width: 90%;
+  max-width: 650px;
+  margin: 30px auto 20px;
+  padding: 15px;
+  background: #1b1125;
+  border: 1px solid #853db6;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+}
+
+.categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px;
+}
+
+.categories button {
+  background: #251333;
+  color: white;
+  border: 1px solid #8b35c9;
+  padding: 10px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.categories button.active,
+.categories button:hover {
+  background: #8535bd;
+}
+
+.section {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 15px;
+}
+
+.section-title {
+  border-left: 4px solid #a855f7;
+  padding-left: 12px;
+  margin-bottom: 22px;
+  font-size: 23px;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(155px,1fr));
+  gap: 20px;
+}
+
+.movie-card {
+  background: #191020;
+  border: 1px solid #392047;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+  border-color: #b65cff;
+  box-shadow: 0 5px 25px #9229d755;
+}
+
+.poster {
+  width: 100%;
+  height: 235px;
+  object-fit: cover;
+  background: #261535;
+  display: block;
+}
+
+.movie-info {
+  padding: 13px;
+}
+
+.movie-info h3 {
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+.movie-info p {
+  color: #bba9ca;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.quality {
+  display: inline-block;
+  background: #48205f;
+  color: #e9d5ff;
+  padding: 5px 9px;
+  font-size: 10px;
+  border-radius: 5px;
+  margin-bottom: 12px;
+}
+
+.download {
+  display: block;
+  text-align: center;
+  background: linear-gradient(90deg,#7428a5,#a855f7);
+  color: white;
+  padding: 11px 5px;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.download:hover {
+  background: #b45cf5;
+}
+
+.no-result {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 30px;
+  color: #c084fc;
+}
+
+footer {
+  margin-top: 50px;
+  padding: 30px 15px;
+  text-align: center;
+  background: #150b1e;
+  border-top: 1px solid #54216e;
+  color: #bba9ca;
+}
+
+footer h2 {
+  color: #d8b4fe;
+  margin-bottom: 10px;
+}
+
+@media(max-width:480px) {
+  .movie-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+  .poster {
+    height: 205px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="logo">MOVIE WALLAH</h1>
+  <p class="tagline">THE ULTIMATE CINEMA EXPERIENCE</p>
+  <p class="subline">YOUR WORLD • YOUR MOVIES • YOUR ENTERTAINMENT</p>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#movies">Movies</a>
+  <a href="#latest">Latest</a>
+  <a href="#footer">Contact</a>
+</nav>
+
+<input
+  type="search"
+  class="search"
+  id="search"
+  placeholder="🔍 Search Your Favourite Movie..."
+  oninput="showMovies()"
+>
+
+<div class="categories">
+  <button class="active" onclick="setCategory('All',this)">All Movies</button>
+  <button onclick="setCategory('Bollywood',this)">Bollywood</button>
+  <button onclick="setCategory('Hollywood',this)">Hollywood</button>
+  <button onclick="setCategory('South',this)">South Indian</button>
+  <button onclick="setCategory('Web Series',this)">Web Series</button>
+</div>
+
+<section class="section" id="latest">
+  <h2 class="section-title">✦ LATEST COLLECTION</h2>
+  <div class="movie-grid" id="movieGrid"></div>
+</section>
+
+<footer>
+  <h2>MOVIE WALLAH</h2>
+  <p>THE ULTIMATE CINEMA EXPERIENCE</p>
+  <p style="margin-top:15px">© 2026 Movie Wallah</p>
+</footer>
+
+<script>
+const movies = [
+  {
+    name: "Avengers: Doomsday",
+    year: "2026",
+    category: "Hollywood",
+    quality: "HD",
+    rating: "New",
+    poster: "https://placehold.co/400x600/25113c/ffffff?text=Avengers:%20Doomsday",
+    link: ""
+  },
+  {
+    name: "King",
+    year: "2026",
+    category: "Bollywood",
+    quality: "HD",
+    rating: "New",
+    poster: "https://placehold.co/400x600/25113c/ffffff?text=KING",
+    link: ""
+  },
+  {
+    name: "Pushpa 2",
+    year: "2024",
+    category: "South",
+    quality: "HD",
+    rating: "Popular",
+    poster: "https://placehold.co/400x600/25113c/ffffff?text=Pushpa+2",
+    link: ""
+  },
+  {
+    name: "Jawan",
+    year: "2023",
+    category: "Bollywood",
+    quality: "HD",
+    rating: "Popular",
+    poster: "https://placehold.co/400x600/25113c/ffffff?text=Jawan",
+    link: ""
+  },
+  {
+    name: "Animal",
+    year: "2023",
+    category: "Bollywood",
+    quality: "HD",
+    rating: "Popular",
+    poster: "https://placehold.co/400x600/25113c/ffffff?text=Animal",
+    link: ""
+  },
+  {
+    name: "Interstellar",
+    year: "2014",
+    category: "Hollywood",
+    quality: "HD",
+    rating: "Classic",
+    poster: "https://placehold.co/400x600/25113c/ffffff?text=Interstellar",
+    link: ""
+  },
+  {
+    name: "Avatar",
+    year: "2009",
+    category: "Hollywood",
+    quality: "HD",
+    rating: "Classic",
+    poster: "https://placehold.co/400x600/25113c/ffffff?text=Avatar",
+    link: ""
+  },
+  {
+    name: "Spider-Man",
+    year: "2021",
+    category: "Hollywood",
+    quality: "HD",
+    rating: "Popular",
+    poster: "https://placehold.co/400x600/25113c/ffffff?text=Spider-Man",
+    link: ""
+  }
+];
+
+let selectedCategory = "All";
+
+function showMovies() {
+  const query = document.getElementById("search").value.toLowerCase();
+  const grid = document.getElementById("movieGrid");
+
+  const filtered = movies.filter(movie =>
+    movie.name.toLowerCase().includes(query) &&
+    (selectedCategory === "All" || movie.category === selectedCategory)
+  );
+
+  grid.innerHTML = "";
+
+  if(filtered.length === 0) {
+    grid.innerHTML = '<div class="no-result">No Movies Found</div>';
+    return;
+  }
+
+  filtered.forEach(movie => {
+    const card = document.createElement("article");
+    card.className = "movie-card";
+
+    const poster = document.createElement("img");
+    poster.className = "poster";
+    poster.src = movie.poster;
+    poster.alt = movie.name;
+    poster.loading = "lazy";
+
+    const info = document.createElement("div");
+    info.className = "movie-info";
+
+    const title = document.createElement("h3");
+    title.textContent = movie.name;
+
+    const details = document.createElement("p");
+    details.textContent = movie.year + " | " + movie.category + " | " + movie.rating;
+
+    const quality = document.createElement("span");
+    quality.className = "quality";
+    quality.textContent = movie.quality;
+
+    const link = document.createElement("a");
+    link.className = "download";
+    link.target = "_blank";
+    link.rel = "noopener";
+
+    if(movie.link) {
+      link.href = movie.link;
+      link.textContent = "Official Watch / Download";
+    } else {
+      link.href = "#";
+      link.textContent = "Link Coming Soon";
+      link.addEventListener("click", e => e.preventDefault());
+    }
+
+    info.append(title,details,quality,link);
+    card.append(poster,info);
+    grid.append(card);
+  });
+}
+
+function setCategory(category,button) {
+  selectedCategory = category;
+  document.querySelectorAll(".categories button").forEach(btn => btn.classList.remove("active"));
+  button.classList.add("active");
+  showMovies();
+}
+
+showMovies();
+</script>
+
+</body>
+</html>
