@@ -428,6 +428,7 @@ const movies = [
     rating: "Popular",
     poster: "https://placehold.co/400x600/25113c/ffffff?text=New Movies",
     link: ""
+},
 ];
 
 let selectedCategory = "All";
@@ -435,6 +436,11 @@ let selectedCategory = "All";
 function showMovies() {
   const query = document.getElementById("search").value.toLowerCase();
   const grid = document.getElementById("movieGrid");
+<div style="display:flex;align-items:center;gap:10px;">
+  <img src="icon.png" alt="https://github.com/mrmanoranjansingh609-sketch/Movie-Walaa/releases/download/V.1/Movies.Downloader.2.apk" width="40" height="40">
+  <span>Movie Downloader APK</span>
+  <a href="YOUR_APK_LINK" download style="background:#e50914;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none;">Download Now</a>
+</div>
 
   const filtered = movies.filter(movie =>
     movie.name.toLowerCase().includes(query) &&
